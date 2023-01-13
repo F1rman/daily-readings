@@ -275,7 +275,8 @@ class _HomeScreenState extends State<HomeScreen> {
     String greetings = greeting();
     String today = DateFormat('dd.MM').format(DateTime.now());
 
-    DataSnapshot snapshot = await databaseReference.get();
+    DataSnapshot snapshot =
+        await databaseReference.child('readings').orderByKey().get();
     if (snapshot.exists) {
       final data = jsonDecode(jsonEncode(snapshot.value));
       List<DailyReading> readings = List<DailyReading>.from(
