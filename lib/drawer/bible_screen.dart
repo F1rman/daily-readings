@@ -28,39 +28,46 @@ class _BibleScreenState extends State<BibleScreen> {
   }
 
   Future<void> _loadBibleData() async {
-    // Downloading the Bible XML file from assets
-    final xmlString = await rootBundle.loadString('assets/bible/ESV.xml');
-    final document = XmlDocument.parse(xmlString);
-    final books = document.findAllElements('BIBLEBOOK');
+    try {
+      // Downloading the Bible XML file from assets
+      final xmlString = await rootBundle.loadString('assets/bible/ESV.xml');
+      final document = XmlDocument.parse(xmlString);
+      final books = document.findAllElements('bible');
 
-    // Getting a list of Bible book titles and a chapter list of the selected Bible book
-    for (final book in books) {
-      _books.add(book.getAttribute('bname')!);
-    }
-    final genesis = books.firstWhere((book) {
-      return book.getAttribute('bname') == 'Genesis';
-    });
-    final chapters = genesis.findElements('CHAPTER');
-    for (final chapter in chapters) {
-      _chapters.add(chapter.getAttribute('cnumber')!);
-    }
+      // Getting a list of Bible book titles and a chapter list of the selected Bible book
+      for (final book in books) {
+        _books.add(book.getAttribute('bname')!);
+      }
+      final genesis = books.firstWhere((book) {
+        return book.getAttribute('bname') == 'Genesis';
+      });
+      final chapters = genesis.findElements('chapter');
+      for (final chapter in chapters) {
+        _chapters.add(chapter.getAttribute('cnumber')!);
+      }
 
-    // Getting the text from the Bible
-    final selectedBookElement = books.firstWhere((book) {
-      return book.getAttribute('bname') == _selectedBook;
-    });
-    final selectedChapterElement =
-    selectedBookElement.findElements('CHAPTER').firstWhere((chapter) {
-      return chapter.getAttribute('cnumber') == _selectedChapter;
-    });
-    final verses = selectedChapterElement.findElements('VERS');
-    for (final verse in verses) {
-      _bibleText += verse.text + ' ';
+      // Getting the text from the Bible
+      final selectedBookElement = books.firstWhere((book) {
+        return book.getAttribute('bname') == _selectedBook;
+      });
+      final selectedChapterElement =
+      selectedBookElement.findElements('chapter').firstWhere((chapter) {
+        return chapter.getAttribute('cnumber') == _selectedChapter;
+      });
+      final verses = selectedChapterElement.findElements('version');
+      for (final verse in verses) {
+        _bibleText += verse.text + ' ';
+      }
+    } catch (e) {
+      // Handle errors
+      print('Error loading Bible data: $e');
+    } finally {
+      setState(() {
+        _loading = false;
+      });
     }
-    setState(() {
-      _loading = false;
-    });
   }
+
 
   @override
   Widget build(BuildContext context) {
