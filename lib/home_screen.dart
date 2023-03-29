@@ -310,20 +310,6 @@ class _HomeScreenContentState extends State<HomeScreenContent>
     }
     return List.empty();
   }
-//-----------------------------------------------------------------
-//   FutureBuilder<>(
-//   future: imageAssets.load(),
-//   builder: (context, snapshot) {
-//   if (snapshot.hasData) {
-//   return CustomPaint(
-//   painter: MyImagePainter(snapshot.data!),
-//   );
-//   } else {
-//   return const Text('loading..');
-//   }
-//   },
-//   ),
-
 
 //-----------------------------------------------------------------
 }
