@@ -11,13 +11,16 @@ class ResponsiveUI {
   String _getType() {
     _screenWidth = MediaQuery.of(_context).size.width;
     (_screenWidth);
+    if (_screenWidth >= 2160) return "large";
     if (_screenWidth >= 1024) return "desktop";
     if (_screenWidth >= 426) return "tablet";
     return "phone";
   }
 
-  T value<T>({required T phone, required T tablet, required T desktop}) {
+  T value<T>({required T phone, required T tablet, required T desktop, required T large}) {
     switch (_getType()) {
+      case "large":
+        return large;
       case "desktop":
         return desktop;
       case "tablet":
