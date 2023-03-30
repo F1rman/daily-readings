@@ -145,7 +145,7 @@ class _HomeScreenContentState extends State<HomeScreenContent>
                 },
                 icon: const Icon(Icons.calendar_month_sharp)),
           ],
-        ),
+        ) : null,
         drawer: DrawerScreen(
             author: _author,
             onAuthorChanged: (value) {
