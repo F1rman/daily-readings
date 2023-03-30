@@ -12,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'ui/theme_provider.dart';
 import 'package:asset_cache/asset_cache.dart';
 
+
 class HomeScreen extends StatelessWidget {
   static String route = '/home';
 
@@ -81,6 +82,13 @@ class _HomeScreenContentState extends State<HomeScreenContent>
 
   final imageCache = ImageAssetCache(basePath: 'assets/');
 
+  bool _appBarVisible = true;
+
+  void _toggleAppBarVisibility() {
+    setState(() {
+      _appBarVisible = !_appBarVisible;
+    });
+  }
 
 
   @override
@@ -100,7 +108,7 @@ class _HomeScreenContentState extends State<HomeScreenContent>
   Widget build(BuildContext context) {
     return Consumer<ThemeProvider>(builder: (context, themeProvider, child) {
       return Scaffold(
-        appBar: AppBar(
+        appBar: _appBarVisible ? AppBar(
           elevation: 0,
           centerTitle: false,
           title: const AppBarDateLabel(),
@@ -171,81 +179,102 @@ class _HomeScreenContentState extends State<HomeScreenContent>
                         .first
                         ?.description;
 
-                    return SingleChildScrollView(
-                      child: Stack(
+                    return Stack(
                         children: [
-                          Image(
-                            image: AssetImage(
-                              MonthAsset.values[date.month - 1].path(isMorning),
-                            ),
-                            width: double.infinity,
-                            height: MediaQuery.of(context).size.height * 0.37,
-                            fit: BoxFit.fill,
-                          ),
-                          Padding(
-                            padding:
-                                const EdgeInsets.only(top: 10.0, left: 10.0),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: const [
-                                    Expanded(
-                                      child: Text(
-                                        '’Let anyone who thinks that he stands take heed lest he fall’',
-                                        style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 16,
-                                          backgroundColor: Colors.black45,
-                                        ),
-                                        softWrap: true,
-                                        maxLines: 4,
-                                        overflow: TextOverflow.fade,
-                                      ),
+                          GestureDetector(
+                            onDoubleTap: () {
+                              setState(() {
+                                _appBarVisible = !_appBarVisible;
+                              });
+                            },
+                            child: SingleChildScrollView(
+                              child: Column(
+                                children: [
+                                  Image(
+                                    image: AssetImage(
+                                      MonthAsset.values[date.month - 1].path(
+                                          isMorning),
                                     ),
-                                  ],
-                                ),
-                                const SizedBox(
-                                  height: 12,
-                                ),
-                                Row(
-                                  children: [
-                                    Row(
-                                      children: const [
-                                        Text(
-                                          '1 Corinthians 10:12',
-                                          style: TextStyle(
-                                            color: Colors.white,
-                                            fontSize: 16,
-                                            backgroundColor: Colors.black45,
-                                          ),
-                                          softWrap: true,
-                                          maxLines: 2,
-                                          overflow: TextOverflow.fade,
+                                    width: double.infinity,
+                                    height: MediaQuery
+                                        .of(context)
+                                        .size
+                                        .height * 0.37,
+                                    fit: BoxFit.fill,
+                                  ),
+                                  Padding(
+                                    padding:
+                                    const EdgeInsets.only(
+                                        top: 10.0, left: 10.0),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment
+                                          .start,
+                                      children: [
+                                        Row(
+                                          children: const [
+                                            Expanded(
+                                              child: Text(
+                                                '’Let anyone who thinks that he stands take heed lest he fall’',
+                                                style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontSize: 16,
+                                                  backgroundColor: Colors
+                                                      .black45,
+                                                ),
+                                                softWrap: true,
+                                                maxLines: 4,
+                                                overflow: TextOverflow.fade,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        const SizedBox(
+                                          height: 12,
+                                        ),
+                                        Row(
+                                          children: [
+                                            Row(
+                                              children: const [
+                                                Text(
+                                                  '1 Corinthians 10:12',
+                                                  style: TextStyle(
+                                                    color: Colors.white,
+                                                    fontSize: 16,
+                                                    backgroundColor: Colors
+                                                        .black45,
+                                                  ),
+                                                  softWrap: true,
+                                                  maxLines: 2,
+                                                  overflow: TextOverflow.fade,
+                                                ),
+                                              ],
+                                            ),
+                                          ],
                                         ),
                                       ],
                                     ),
-                                  ],
-                                ),
-                              ],
+                                  ),
+                                  Padding(
+                                    padding: EdgeInsets.only(
+                                        left: 18,
+                                        top: MediaQuery
+                                            .of(context)
+                                            .size
+                                            .height * 0.375,
+                                        right: 18,
+                                        bottom: 1),
+                                    //EdgeInsets.fromLTRB(18, 303, 18, 1),
+                                    child: ReadingDescriptionScreen(
+                                      isMorning
+                                          ? morningDescription
+                                          : eveningDescription,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                          Padding(
-                            padding: EdgeInsets.only(
-                                left: 18,
-                                top: MediaQuery.of(context).size.height * 0.375,
-                                right: 18,
-                                bottom: 1),
-                            //EdgeInsets.fromLTRB(18, 303, 18, 1),
-                            child: ReadingDescriptionScreen(
-                              isMorning
-                                  ? morningDescription
-                                  : eveningDescription,
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
+                        ]);
                   } else if (snapshot.hasError) {
                     return const Text('Error getting data');
                   } else {
@@ -280,9 +309,10 @@ class _HomeScreenContentState extends State<HomeScreenContent>
 
       List<DailyReading> todaysReadings = readings
           .where((element) => element.date!.contains(formattedDate))
-          .where((element) => _author != null
-              ? element.author!.contains(authorHashMap[_author])
-              : true)
+          .where((element) =>
+      _author != null
+          ? element.author!.contains(authorHashMap[_author])
+          : true)
           .toList();
 
       return todaysReadings;
@@ -297,9 +327,10 @@ class _HomeScreenContentState extends State<HomeScreenContent>
 
         List<DailyReading> todaysReadings = readings
             .where((element) => element.date!.contains(formattedDate))
-            .where((element) => _author != null
-                ? element.author!.contains(authorHashMap[_author])
-                : true)
+            .where((element) =>
+        _author != null
+            ? element.author!.contains(authorHashMap[_author])
+            : true)
             .toList();
 
         // Save the data in the cache
@@ -324,15 +355,21 @@ class AppBarDateLabel extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
-        final dateToDisplay = context.watch<DateCounter>().count;
+        final dateToDisplay = context
+            .watch<DateCounter>()
+            .count;
         String dateFormat;
         if (width < 200) {
           dateFormat =
-              DateFormat.yMMMd(Localizations.localeOf(context).languageCode)
+              DateFormat.yMMMd(Localizations
+                  .localeOf(context)
+                  .languageCode)
                   .format(dateToDisplay);
         } else {
           dateFormat =
-              DateFormat.yMMMMd(Localizations.localeOf(context).languageCode)
+              DateFormat.yMMMMd(Localizations
+                  .localeOf(context)
+                  .languageCode)
                   .format(dateToDisplay);
         }
         return SingleChildScrollView(
