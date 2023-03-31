@@ -188,7 +188,7 @@ class _HomeScreenContentState extends State<HomeScreenContent>
                               });
                             },
                             child: SingleChildScrollView(
-                              child: Column(
+                              child: Stack(
                                 children: [
                                   Image(
                                     image: AssetImage(
