@@ -84,6 +84,8 @@ class _HomeScreenContentState extends State<HomeScreenContent>
 
   bool _appBarVisible = true;
 
+
+
   void _toggleAppBarVisibility() {
     setState(() {
       _appBarVisible = !_appBarVisible;
@@ -184,7 +186,7 @@ class _HomeScreenContentState extends State<HomeScreenContent>
                           GestureDetector(
                             onDoubleTap: () {
                               setState(() {
-                                _appBarVisible = !_appBarVisible;
+                                _toggleAppBarVisibility();
                               });
                             },
                             child: SingleChildScrollView(

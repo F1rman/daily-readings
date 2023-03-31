@@ -40,6 +40,14 @@ class _CalendarPagerState extends State<CalendarPager>
 
   bool get isEvening => !isMorning;
 
+  bool _tabsVisible = true;
+
+  void _toggleTabBarVisibility() {
+    setState(() {
+      _tabsVisible = !_tabsVisible;
+    });
+  }
+
   @override
   void initState() {
     tabController = TabController(length: 2, vsync: this);
@@ -52,70 +60,77 @@ class _CalendarPagerState extends State<CalendarPager>
       appBar: AppBar(
         elevation: 0,
         // backgroundColor: const Color.fromARGB(255, 71, 123, 171),
-        flexibleSpace: TabBar(
-          controller: tabController,
-          indicatorColor: Colors.white,
-          onTap: (page) {
-            if (page == 0 && isEvening) {
-              _pageController.animateToPage(
-                currentPage - 1,
-                duration: const Duration(milliseconds: 700),
-                curve: Curves.ease,
-              );
-            }
-            if (page == 1 && isMorning) {
-              _pageController.animateToPage(
-                currentPage + 1,
-                duration: const Duration(milliseconds: 700),
-                curve: Curves.ease,
-              );
-            }
-          },
-          labelColor: Colors.white,
-          tabs: [
-            Tab(
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.wb_sunny),
-                  const SizedBox(width: 8),
-                  Text(AppLocalizations.of(context)!.morning),
+        flexibleSpace: _tabsVisible
+            ? TabBar(
+                controller: tabController,
+                indicatorColor: Colors.white,
+                onTap: (page) {
+                  if (page == 0 && isEvening) {
+                    _pageController.animateToPage(
+                      currentPage - 1,
+                      duration: const Duration(milliseconds: 700),
+                      curve: Curves.ease,
+                    );
+                  }
+                  if (page == 1 && isMorning) {
+                    _pageController.animateToPage(
+                      currentPage + 1,
+                      duration: const Duration(milliseconds: 700),
+                      curve: Curves.ease,
+                    );
+                  }
+                },
+                labelColor: Colors.white,
+                tabs: [
+                  Tab(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.wb_sunny),
+                        const SizedBox(width: 8),
+                        Text(AppLocalizations.of(context)!.morning),
+                      ],
+                    ),
+                  ),
+                  Tab(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.wb_twighlight),
+                        const SizedBox(width: 8),
+                        Text(AppLocalizations.of(context)!.evening),
+                      ],
+                    ),
+                  ),
                 ],
-              ),
-            ),
-            Tab(
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.wb_twighlight),
-                  const SizedBox(width: 8),
-                  Text(AppLocalizations.of(context)!.evening),
-                ],
-              ),
-            ),
-          ],
-        ),
+              )
+            : null,
       ),
-      body: PageView.builder(
-        controller: _pageController,
-        onPageChanged: _onPageChanged,
-        itemBuilder: (context, position) {
-          var nextDate = widget.controller.selectedDate;
-          if (position > currentPage && isEvening) {
-            nextDate = nextDate.add(const Duration(days: 1));
-          }
-          if (position < currentPage && isMorning) {
-            nextDate = nextDate.subtract(const Duration(days: 1));
-          }
-          var nextTimeOfTheDay = isMorning;
-          if (position != currentPage) {
-            nextTimeOfTheDay = !isMorning;
-          }
-          return widget.builder.call(
-            nextDate,
-            nextTimeOfTheDay,
-          );
+      body: GestureDetector(
+        onDoubleTap: () {
+          _toggleTabBarVisibility();
         },
+        child: PageView.builder(
+          controller: _pageController,
+          onPageChanged: _onPageChanged,
+          itemBuilder: (context, position) {
+            var nextDate = widget.controller.selectedDate;
+            if (position > currentPage && isEvening) {
+              nextDate = nextDate.add(const Duration(days: 1));
+            }
+            if (position < currentPage && isMorning) {
+              nextDate = nextDate.subtract(const Duration(days: 1));
+            }
+            var nextTimeOfTheDay = isMorning;
+            if (position != currentPage) {
+              nextTimeOfTheDay = !isMorning;
+            }
+            return widget.builder.call(
+              nextDate,
+              nextTimeOfTheDay,
+            );
+          },
+        ),
       ),
     );
   }
