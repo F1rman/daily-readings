@@ -7,6 +7,8 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:provider/provider.dart';
 
+import 'fonts_settings_screen.dart';
+
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({Key? key}) : super(key: key);
@@ -104,6 +106,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   title: AppLocalizations.of(context)!.account_settings,
                   subtitle:
                   AppLocalizations.of(context)!.privacy_security_language,
+                ),
+                SettingsItem(
+                  onTap: () async {
+                    await Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const FontsSettingsScreen(),
+                      ),
+                    );
+                  },
+                  icons: Icons.font_download,
+                  iconStyle: IconStyle(
+                    iconsColor: Colors.white,
+                    withBackground: true,
+                    backgroundColor: Colors.black,
+                  ),
+                  title: AppLocalizations.of(context)!.font_settings,
+                  subtitle:
+                  AppLocalizations.of(context)!.font_settings,
                 ),
                 SettingsItem(
                   onTap: () {},

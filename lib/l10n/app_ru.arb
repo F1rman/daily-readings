@@ -49,7 +49,8 @@
     "langRU": "Русский",
     "langUK": "Украинский",
     "langPT": "Portugues",
-    "select_date": "Выберите дату"
+    "select_date": "Выберите дату",
+    "font_settings": "Настройка шрифтов"
 
 
 }

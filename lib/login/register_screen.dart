@@ -35,9 +35,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
   File? file;
   var options = [
     'User Administrator',
-    //Student була помилка якщо втсавити код для перекладу
+    //Student була помилка якщо вставити код для перекладу
     'Content Administrator',
-    //Teacher була помилка якщо втсавити код для перекладу
+    //Teacher була помилка якщо вставити код для перекладу
   ];
 
   var _currentItemSelected = "User Administrator";

@@ -156,4 +156,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get select_date => 'Выберите дату';
+
+  @override
+  String get font_settings => 'Настройка шрифтов';
 }
