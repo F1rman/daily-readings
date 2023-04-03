@@ -158,5 +158,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String get select_date => 'Selecione a data';
 
   @override
-  String get font_settings => 'Font settings';
+  String get fonts_settings => 'Configurações de fontes';
+
+  @override
+  String get fonts_and_size_settings => 'Fontes e configurações de tamanho';
 }

@@ -122,9 +122,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     withBackground: true,
                     backgroundColor: Colors.black,
                   ),
-                  title: AppLocalizations.of(context)!.font_settings,
+                  title: AppLocalizations.of(context)!.fonts_settings,
                   subtitle:
-                  AppLocalizations.of(context)!.font_settings,
+                  AppLocalizations.of(context)!.fonts_and_size_settings,
                 ),
                 SettingsItem(
                   onTap: () {},

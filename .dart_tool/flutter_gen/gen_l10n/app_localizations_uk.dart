@@ -158,5 +158,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get select_date => 'Оберіть дату';
 
   @override
-  String get font_settings => 'Налаштування шрифтів';
+  String get fonts_settings => 'Налаштування шрифтів';
+
+  @override
+  String get fonts_and_size_settings => 'Налаштування шрифтів і розміру';
 }

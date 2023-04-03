@@ -158,5 +158,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get select_date => 'Выберите дату';
 
   @override
-  String get font_settings => 'Настройка шрифтов';
+  String get fonts_settings => 'Настройка шрифтов';
+
+  @override
+  String get fonts_and_size_settings => 'Настройки шрифтов и размера';
 }

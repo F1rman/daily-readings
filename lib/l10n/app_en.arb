@@ -50,6 +50,7 @@
   "langUK": "Ukrainian",
    "langPT": "Portuguese",
   "select_date": "Select Date",
-  "font_settings": "Font settings"
+  "fonts_settings": "Fonts settings",
+  "fonts_and_size_settings": "Fonts and size settings"
 
 }

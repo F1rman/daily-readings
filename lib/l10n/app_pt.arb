@@ -49,6 +49,8 @@
     "langRU": "Russo",
     "langUK": "Ucraniano",
     "langPT": "Português",
-    "select_date": "Selecione a data"
+    "select_date": "Selecione a data",
+    "fonts_settings": "Configurações de fontes",
+    "fonts_and_size_settings": "Fontes e configurações de tamanho"
 }
 

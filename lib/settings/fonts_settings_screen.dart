@@ -25,7 +25,7 @@ class _FontsSettingsScreenState extends State<FontsSettingsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppLocalizations.of(context)!.font_settings),
+        title: Text(AppLocalizations.of(context)!.fonts_settings),
         centerTitle: true,
       ),
       body: Column(

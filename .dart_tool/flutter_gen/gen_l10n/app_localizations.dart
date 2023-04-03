@@ -405,11 +405,17 @@ abstract class AppLocalizations {
   /// **'Select Date'**
   String get select_date;
 
-  /// No description provided for @font_settings.
+  /// No description provided for @fonts_settings.
   ///
   /// In en, this message translates to:
-  /// **'Font settings'**
-  String get font_settings;
+  /// **'Fonts settings'**
+  String get fonts_settings;
+
+  /// No description provided for @fonts_and_size_settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Fonts and size settings'**
+  String get fonts_and_size_settings;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
