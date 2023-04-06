@@ -66,7 +66,7 @@ class _FontsSettingsScreenState extends State<FontsSettingsScreen> {
             'Font Size: ${_fontSize.toInt()}',
             style: const TextStyle(fontSize: 16),
           ),
-          const SizedBox(height: 30),
+          const SizedBox(height: 100),
           const Text('Change font type'),
           const SizedBox(height: 10),
           DropdownButton<String>(

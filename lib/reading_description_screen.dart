@@ -25,29 +25,29 @@ class _ReadingDescriptionScreenState extends State<ReadingDescriptionScreen> {
               builder: (context, snapshot) {
                 return snapshot.hasData
                     ? Row(
-                        children: [
-                          Expanded(
-                            child: ListView.builder(
-                              physics: const ScrollPhysics(),
-                              shrinkWrap: true,
-                              itemCount: snapshot.data!.length,
-                              itemBuilder: (context, i) {
-                                return RichText(
-                                  overflow: TextOverflow.visible,
-                                  text: TextSpan(
-                                    text: snapshot.data![i].toString(),
-                                    style: TextStyle(
-                                        color: themeProvider.isDarkModeEnabled
-                                            ? Colors.black
-                                            : Colors.white,
-                                        fontSize: 22),
-                                  ),
-                                );
-                              },
+                  children: [
+                    Expanded(
+                      child: ListView.builder(
+                        physics: const ScrollPhysics(),
+                        shrinkWrap: true,
+                        itemCount: snapshot.data!.length,
+                        itemBuilder: (context, i) {
+                          return RichText(
+                            overflow: TextOverflow.visible,
+                            text: TextSpan(
+                              text: snapshot.data![i].toString(),
+                              style: TextStyle(
+                                  color: themeProvider.isDarkModeEnabled
+                                      ? Colors.black
+                                      : Colors.white,
+                                  fontSize: 22),
                             ),
-                          ),
-                        ],
-                      )
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                )
                     : const SizedBox.shrink();
               },
             ),

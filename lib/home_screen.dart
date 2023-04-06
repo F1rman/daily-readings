@@ -84,15 +84,6 @@ class _HomeScreenContentState extends State<HomeScreenContent>
 
   bool _appBarVisible = true;
 
-
-
-  void _toggleAppBarVisibility() {
-    setState(() {
-      _appBarVisible = !_appBarVisible;
-    });
-  }
-
-
   @override
   void initState() {
     _author = Author.spurgeon;
@@ -103,7 +94,18 @@ class _HomeScreenContentState extends State<HomeScreenContent>
     authorHashMap.addEntries(data.entries);
 
     super.initState();
+    _appBarVisible = true;
   }
+
+
+  void _toggleAppBarVisibility() {
+    setState(() {
+      _appBarVisible = !_appBarVisible;
+    });
+  }
+
+
+
 
 //-----------------------------------------------------------------
   @override
@@ -147,7 +149,10 @@ class _HomeScreenContentState extends State<HomeScreenContent>
                 },
                 icon: const Icon(Icons.calendar_month_sharp)),
           ],
-        ) : null,
+        ) : const PreferredSize(
+          preferredSize: Size.zero,
+          child: SizedBox.shrink(),
+        ),
         drawer: DrawerScreen(
             author: _author,
             onAuthorChanged: (value) {

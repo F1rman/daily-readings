@@ -24,7 +24,10 @@ class _BibleScreenState extends State<BibleScreen> {
   @override
   void initState() {
     super.initState();
-    _loadBibleData();
+    asyncLoadBible();
+  }
+  void asyncLoadBible() async {
+    await _loadBibleData();
   }
 
   Future<void> _loadBibleData() async {
@@ -34,12 +37,15 @@ class _BibleScreenState extends State<BibleScreen> {
       final document = XmlDocument.parse(xmlString);
       final books = document.findAllElements('bible');
 
+      final x = document.findAllElements('//bible/b');
+
       // Getting a list of Bible book titles and a chapter list of the selected Bible book
       for (final book in books) {
-        _books.add(book.getAttribute('bname')!);
+        var b = book.findElements('b').first.getAttribute('n').toString();
+        _books.add(b);
       }
       final genesis = books.firstWhere((book) {
-        return book.getAttribute('bname') == 'Genesis';
+        return book.getAttribute('n') == 'Genesis';
       });
       final chapters = genesis.findElements('chapter');
       for (final chapter in chapters) {
