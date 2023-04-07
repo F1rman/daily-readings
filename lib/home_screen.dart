@@ -104,9 +104,6 @@ class _HomeScreenContentState extends State<HomeScreenContent>
     });
   }
 
-
-
-
 //-----------------------------------------------------------------
   @override
   Widget build(BuildContext context) {
