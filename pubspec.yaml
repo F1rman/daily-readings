@@ -152,9 +152,6 @@ flutter:
     - assets/Evening/Dec.jpeg
 
 
-
-
-
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware
 
@@ -165,11 +162,36 @@ flutter:
   # in this "flutter" section. Each entry in this list should have a
   # "family" key with the font family name, and a "fonts" key with a
   # list giving the asset and other descriptors for the font. For
-#  # example:
-#  fonts:
-#    - family: HKGrotesk-Black
-#      fonts:
-#        - asset: fonts/HKGrotesk-Black.ttf
+  # example:
+  fonts:
+    - family: HKGrotesk
+      fonts:
+        - asset: fonts/HKGrotesk-Black.ttf
+    - family: Roboto
+      fonts:
+        - asset: fonts/Roboto-Regular.ttf
+        - asset: fonts/Roboto-Italic.ttf
+        - asset: fonts/Roboto-Bold.ttf
+    - family: Lora
+      fonts:
+        - asset: fonts/Lora-Regular.ttf
+        - asset: fonts/Lora-Italic.ttf
+        - asset: fonts/Lora-Bold.ttf
+    - family: Georgia
+      fonts:
+        - asset: fonts/Georgia-Regular.ttf
+        - asset: fonts/Georgia-Bold&Italic.ttf
+    - family: ShadowsIntoLight
+      fonts:
+        - asset: fonts/ShadowsIntoLight-Regular.ttf
+    - family: Tahoma
+      fonts:
+        - asset: fonts/Tahoma-Regular.ttf
+    - family: TimesNewRoman
+      fonts:
+        - asset: fonts/TimesNewRoman-Regular.ttf
+
+
 
 # For details regarding fonts from package dependencies,
 # see https://flutter.dev/custom-fonts/#from-packages

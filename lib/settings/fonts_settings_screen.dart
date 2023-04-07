@@ -15,10 +15,12 @@ class _FontsSettingsScreenState extends State<FontsSettingsScreen> {
 
   List<String> fontFamilies = [
     'Roboto',
-    'Montserrat',
-    'Open Sans',
-    'Lato',
-    'Source Sans Pro',
+    'Lora',
+    'Georgia',
+    'Tahoma',
+    'Times New Roman',
+    'HK Grotesk',
+    'Shadows Into Light',
   ];
 
   @override
