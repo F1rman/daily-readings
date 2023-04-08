@@ -44,3 +44,4 @@ app.*.map.json
 **/**.orig
 /.dart_tool/*
 /.dart_tool/**/**
+/.dart_tool/**/**

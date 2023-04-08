@@ -4,9 +4,9 @@ import '../ui/theme_provider.dart';
 
 class ReadingDescriptionScreen extends StatefulWidget {
   final String? description;
-  final double fontSize;
+  final double? fontSize;
 
-  const ReadingDescriptionScreen(this.description, this.fontSize,{super.key});
+  const ReadingDescriptionScreen(this.description, {this.fontSize = 20, super.key});
 
   @override
   State<ReadingDescriptionScreen> createState() =>
@@ -14,8 +14,6 @@ class ReadingDescriptionScreen extends StatefulWidget {
 }
 
 class _ReadingDescriptionScreenState extends State<ReadingDescriptionScreen> {
-  double _fontSize = 20;
-
   @override
   Widget build(BuildContext context) {
     return Consumer<ThemeProvider>(builder: (context, themeProvider, child) {
@@ -43,7 +41,7 @@ class _ReadingDescriptionScreenState extends State<ReadingDescriptionScreen> {
                                   color: themeProvider.isDarkModeEnabled
                                       ? Colors.black
                                       : Colors.white,
-                                  fontSize: _fontSize),
+                                  fontSize: widget.fontSize),
                             ),
                           );
                         },
