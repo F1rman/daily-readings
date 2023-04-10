@@ -169,112 +169,40 @@ class _BibleScreenState extends State<BibleScreen> {
                   ),
                 ]),
                 Expanded(
-                  child: SingleChildScrollView(
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          ListView.builder(
-                            shrinkWrap: true,
-                            itemCount: _selectedChapter.v.length,
-                            itemBuilder: (context, index) {
-                              return Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      _selectedChapter.v[index].n.padRight(4),
-                                      textAlign: TextAlign.right,
-                                    ),
-                                    const SizedBox(
-                                      width: 10,
-                                    ),
-                                    Flexible(
-                                      child: Text(
-                                        _selectedChapter.v[index].text,
-                                        overflow: TextOverflow.visible,
-                                        maxLines: 5,
-                                        softWrap: true,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              );
-                            },
-                          )
-                        ],
-                      ),
-                    ),
+                  child: ListView.builder(
+                    itemCount: _selectedChapter.v.length,
+                    itemBuilder: (context, index) {
+                      return Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              _selectedChapter.v[index].n.padRight(4),
+                              textAlign: TextAlign.right,
+                            ),
+                            const SizedBox(
+                              width: 10,
+                            ),
+                            Expanded(
+                              child: Text(
+                                _selectedChapter.v[index].text,
+                                overflow: TextOverflow.visible,
+                                maxLines: 100, // or set to null to allow infinite lines
+                                softWrap: true,
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
                   ),
                 ),
+
               ],
             ),
     );
   }
 }
 
-//
-// class BibleScreen extends StatefulWidget {
-//
-//   static String route = '/bible';
-//
-//   const BibleScreen({Key? key}) : super(key: key);
-//
-//
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Consumer<ThemeProvider>(builder: (context, themeProvider, child) {
-//       return Scaffold(
-//         appBar: AppBar(
-//           title: Text(AppLocalizations.of(context)!.bible),
-//           centerTitle: false,
-//           actions: [
-//             IconButton(
-//                 onPressed: () {
-//                   Navigator.push(
-//                     context,
-//                     MaterialPageRoute(
-//                       builder: (context) => const GoalsScreen(),
-//                     ),
-//                   );
-//                 },
-//                 icon: const Icon(Icons.check_circle_outline)),
-//             IconButton(
-//                 onPressed: () async {
-//                   await Navigator.push(
-//                     context,
-//                     MaterialPageRoute(
-//                       builder: (context) => const SettingsScreen(),
-//                     ),
-//                   );
-//                 },
-//                 icon: const Icon(Icons.settings_rounded)),
-//             IconButton(
-//                 onPressed: () async {
-//                   await Navigator.push(
-//                     context,
-//                     MaterialPageRoute(
-//                       builder: (context) => const Calendar(),
-//                     ),
-//                   );
-//                 },
-//                 icon: const Icon(Icons.calendar_month_sharp)),
-//           ],
-//         ),
-//         body: Padding(
-//           padding: const EdgeInsets.all(18.0),
-//           child: SingleChildScrollView(
-//             child: Center(
-//
-//             ),
-//           ),
-//         ),
-//       );
-//     });
-//   }
-// }
