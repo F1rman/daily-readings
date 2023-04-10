@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'dart:async';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:xml/xml.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 // ----------------------------------------------------------------
 
@@ -123,7 +124,8 @@ class _BibleScreenState extends State<BibleScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Bible'),
+        title: Text(AppLocalizations.of(context)!.bible),
+        centerTitle: false,
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
