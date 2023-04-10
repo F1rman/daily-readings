@@ -66,11 +66,36 @@ class _BibleScreenState extends State<BibleScreen> {
 
   late Bible bible;
 
+  // late ScrollController _scrollController;
+
   @override
   void initState() {
     super.initState();
     asyncLoadBible();
+    // _scrollController = ScrollController();
+    // _scrollController.addListener(_scrollListener);
   }
+
+  // void _scrollListener() {
+  //   // Отримуємо поточне положення прокрутки
+  //   final position = _scrollController.position;
+  //   // Отримуємо максимальне положення прокрутки
+  //   final maxScrollExtent = position.maxScrollExtent;
+  //   // Отримуємо поточне положення користувача
+  //   final currentScroll = position.pixels;
+  //
+  //   // Якщо поточне положення користувача більше ніж 100% максимального положення,
+  //   // і ми ще не досягли кінця останнього розділу, переходимо до наступного розділу
+  //   if (currentScroll >= maxScrollExtent * 1.0 &&
+  //       _selectedChapter != _selectedBook.c[_selectedBook.c.length - 1] &&
+  //       _selectedChapter ==
+  //           _selectedBook.c[_selectedBook.c.indexOf(_selectedChapter)]) {
+  //     setState(() {
+  //       final nextChapterIndex = _selectedBook.c.indexOf(_selectedChapter) + 1;
+  //       _selectedChapter = _selectedBook.c[nextChapterIndex];
+  //     });
+  //   }
+  // }
 
   void asyncLoadBible() async {
     await _loadBibleData();
@@ -134,7 +159,7 @@ class _BibleScreenState extends State<BibleScreen> {
               children: [
                 Row(children: [
                   Padding(
-                    padding: const EdgeInsets.all(8.0),
+                    padding: const EdgeInsets.fromLTRB(110, 0, 0, 0),
                     child: DropdownButton<Book>(
                       value: _selectedBook,
                       items: bible.b.map<DropdownMenuItem<Book>>((Book b) {
@@ -174,6 +199,7 @@ class _BibleScreenState extends State<BibleScreen> {
                 ]),
                 Expanded(
                   child: ListView.builder(
+                    // controller: _scrollController,
                     itemCount: _selectedChapter.v.length,
                     itemBuilder: (context, index) {
                       return Padding(
@@ -185,7 +211,6 @@ class _BibleScreenState extends State<BibleScreen> {
                             Text(
                               _selectedChapter.v[index].n.padRight(4),
                               textAlign: TextAlign.right,
-
                             ),
                             const SizedBox(
                               width: 10,
@@ -207,6 +232,9 @@ class _BibleScreenState extends State<BibleScreen> {
                 ),
               ],
             ),
+
+      // key: Key(_selectedChapter.n),
+
     );
   }
 }
