@@ -157,7 +157,9 @@ class _BibleScreenState extends State<BibleScreen> {
                           .map<DropdownMenuItem<Chapter>>((Chapter value) {
                         return DropdownMenuItem<Chapter>(
                           value: value,
-                          child: Text(value.n),
+                          child: Text(
+                            value.n,
+                          ),
                         );
                       }).toList(),
                       onChanged: (value) {
@@ -181,6 +183,7 @@ class _BibleScreenState extends State<BibleScreen> {
                             Text(
                               _selectedChapter.v[index].n.padRight(4),
                               textAlign: TextAlign.right,
+
                             ),
                             const SizedBox(
                               width: 10,
@@ -189,8 +192,9 @@ class _BibleScreenState extends State<BibleScreen> {
                               child: Text(
                                 _selectedChapter.v[index].text,
                                 overflow: TextOverflow.visible,
-                                maxLines: 100, // or set to null to allow infinite lines
+                                maxLines: 100,
                                 softWrap: true,
+                                style: const TextStyle(fontSize: 20),
                               ),
                             ),
                           ],
@@ -199,10 +203,8 @@ class _BibleScreenState extends State<BibleScreen> {
                     },
                   ),
                 ),
-
               ],
             ),
     );
   }
 }
-

@@ -6,7 +6,7 @@ class ReadingDescriptionScreen extends StatefulWidget {
   final String? description;
   final double? fontSize;
 
-  const ReadingDescriptionScreen(this.description, {this.fontSize = 22, super.key});
+  const ReadingDescriptionScreen(this.description, {this.fontSize = 20, super.key});
 
   @override
   State<ReadingDescriptionScreen> createState() =>
