@@ -13,18 +13,16 @@ import 'firebase_options.dart';
 import 'drawer/help_screen.dart';
 import 'home_screen.dart';
 import 'drawer/privacy_screen.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'l10n/setting_provider.dart';
 import 'l10n/shared_pref.dart';
 import 'login/register_screen.dart';
-import 'package:intl/intl.dart';
 import 'ui/theme_provider.dart';
 
 
 Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-      name: "Daily Readings", options: dailyReadindDatabaseOption);
+  await Firebase.initializeApp(name: "Daily Readings",
+     options: dailyReadindDatabaseOption);
   await SharedPref.getLang();
   // await FirebaseAuth.instance.useAuthEmulator('localhost', 9099);
   runApp(
