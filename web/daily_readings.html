@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Щоденні читання</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f5f2;
+        --text: #1c1c1c;
+        --accent: #355070;
+        --accent-light: #6d597a;
+        --muted: #8c8c8c;
+        --surface: #ffffff;
+        --shadow: 0 18px 45px rgba(36, 42, 55, 0.15);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+          sans-serif;
+        background: linear-gradient(180deg, rgba(247, 245, 242, 1) 0%, rgba(232, 229, 225, 1) 100%);
+        color: var(--text);
+        min-height: 100vh;
+      }
+
+      header {
+        padding: 1.5rem 6vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .logo {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.35rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      nav a {
+        margin-left: 1.5rem;
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 500;
+        transition: color 0.2s ease;
+      }
+
+      nav a:hover {
+        color: var(--accent);
+      }
+
+      .hero {
+        padding: clamp(4rem, 12vw, 6rem) 6vw;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 3rem;
+        align-items: center;
+      }
+
+      .hero__content h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.5rem, 4vw, 3.25rem);
+        margin-bottom: 1rem;
+        color: var(--accent);
+      }
+
+      .hero__content p {
+        font-size: 1.125rem;
+        line-height: 1.7;
+        max-width: 540px;
+        color: var(--muted);
+      }
+
+      .hero__actions {
+        margin-top: 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .btn {
+        padding: 0.95rem 1.8rem;
+        border-radius: 999px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        cursor: pointer;
+        border: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn--primary {
+        background: linear-gradient(135deg, #355070 0%, #6d597a 100%);
+        color: white;
+        box-shadow: 0 12px 25px rgba(53, 80, 112, 0.35);
+      }
+
+      .btn--primary:hover {
+        transform: translateY(-4px);
+      }
+
+      .btn--outline {
+        background: transparent;
+        border: 2px solid var(--accent);
+        color: var(--accent);
+      }
+
+      .hero__card {
+        position: relative;
+        background: var(--surface);
+        padding: 2.5rem;
+        border-radius: 30px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      .hero__card::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at top right, rgba(109, 89, 122, 0.15), transparent 45%);
+        z-index: -1;
+      }
+
+      .hero__quote {
+        font-size: 1.125rem;
+        line-height: 1.8;
+        margin-bottom: 2rem;
+      }
+
+      .hero__author {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.1rem;
+        color: var(--accent);
+      }
+
+      .section {
+        padding: 4rem 6vw;
+      }
+
+      .section__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .section__title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+        color: var(--accent);
+      }
+
+      .section__subtitle {
+        color: var(--muted);
+        max-width: 480px;
+        line-height: 1.6;
+      }
+
+      .reading-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .reading-card {
+        background: var(--surface);
+        border-radius: 26px;
+        padding: 1.8rem;
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .reading-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 50px rgba(36, 42, 55, 0.22);
+      }
+
+      .reading-card__date {
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        font-size: 0.75rem;
+        color: var(--accent-light);
+        font-weight: 600;
+      }
+
+      .reading-card__title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.25rem;
+        margin: 0;
+      }
+
+      .reading-card__excerpt {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .reading-card__footer {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.9rem;
+        color: var(--accent);
+      }
+
+      .timeline {
+        position: relative;
+        padding-left: 2.5rem;
+        margin-top: 3rem;
+      }
+
+      .timeline::before {
+        content: '';
+        position: absolute;
+        left: 1rem;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: linear-gradient(180deg, rgba(53, 80, 112, 0.25) 0%, rgba(109, 89, 122, 0.35) 100%);
+      }
+
+      .timeline__event {
+        position: relative;
+        margin-bottom: 2.5rem;
+        padding: 1.5rem;
+        background: var(--surface);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+      }
+
+      .timeline__event::before {
+        content: '';
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        left: -1.1rem;
+        top: 1.75rem;
+        background: var(--accent);
+        box-shadow: 0 0 0 6px rgba(53, 80, 112, 0.12);
+      }
+
+      .timeline__date {
+        font-size: 0.85rem;
+        color: var(--accent-light);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .timeline__title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.35rem;
+        margin: 0.75rem 0;
+      }
+
+      .timeline__description {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .newsletter {
+        margin-top: 4rem;
+        display: grid;
+        gap: 2rem;
+        padding: 3rem;
+        background: linear-gradient(135deg, rgba(53, 80, 112, 0.95), rgba(109, 89, 122, 0.9));
+        border-radius: 32px;
+        color: white;
+        box-shadow: 0 35px 80px rgba(53, 80, 112, 0.45);
+      }
+
+      .newsletter h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(1.8rem, 3vw, 2.6rem);
+        margin: 0;
+      }
+
+      .newsletter p {
+        margin: 0;
+        max-width: 480px;
+        line-height: 1.7;
+        opacity: 0.85;
+      }
+
+      .newsletter__form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .newsletter input[type='email'] {
+        flex: 1 1 260px;
+        padding: 0.9rem 1.2rem;
+        border-radius: 999px;
+        border: none;
+        font-size: 1rem;
+      }
+
+      .newsletter button {
+        background: white;
+        color: var(--accent);
+        border: none;
+        font-weight: 700;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      footer {
+        padding: 3rem 6vw 2rem;
+        background: rgba(27, 35, 49, 0.95);
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .footer__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 2.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .footer__title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+        color: white;
+      }
+
+      .footer__links {
+        display: grid;
+        gap: 0.75rem;
+      }
+
+      .footer__links a {
+        color: inherit;
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      .footer__links a:hover {
+        color: white;
+      }
+
+      .footer__bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        padding-top: 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: space-between;
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 720px) {
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 1rem;
+        }
+
+        nav {
+          display: grid;
+          width: 100%;
+          gap: 0.75rem;
+        }
+
+        nav a {
+          margin: 0;
+          padding: 0.5rem 0;
+          border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        nav a:last-child {
+          border-bottom: none;
+        }
+
+        .section__header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .timeline {
+          padding-left: 1.5rem;
+        }
+
+        .timeline::before {
+          left: 0.35rem;
+        }
+
+        .timeline__event::before {
+          left: -0.65rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">Daily Readings</div>
+      <nav>
+        <a href="#about">Про проєкт</a>
+        <a href="#readings">Читання</a>
+        <a href="#authors">Автори</a>
+        <a href="#subscribe">Підписка</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="about">
+        <div class="hero__content">
+          <h1>Надихаючі читання на кожен день</h1>
+          <p>
+            Колекція класичних ранкових та вечірніх роздумів Чарльза Сперджена і
+            Джона Чарльза Райла. Отримуйте щоденні нагадування, відкривайте повні
+            тексти улюблених перекладів Біблії та фіксуйте свої духовні цілі.
+          </p>
+          <div class="hero__actions">
+            <button class="btn btn--primary">Переглянути сьогодні</button>
+            <button class="btn btn--outline">Долучитись до спільноти</button>
+          </div>
+        </div>
+        <article class="hero__card" aria-labelledby="quote-title">
+          <div class="hero__quote" id="quote-title">
+            «Мій сину, уважно слухай слова мої, і до висловів моїх вухо своє нахили»
+            (Приповісті 4:20).
+          </div>
+          <div class="hero__author">Ранкове натхнення • 21 вересня</div>
+        </article>
+      </section>
+
+      <section class="section" id="readings" aria-labelledby="reading-title">
+        <div class="section__header">
+          <h2 class="section__title" id="reading-title">Сьогоднішні читання</h2>
+          <p class="section__subtitle">
+            Оберіть роздуми, які резонують з вашим серцем. Кожне читання доступне у
+            кількох перекладах та озвученнях, щоб супроводжувати вас протягом дня.
+          </p>
+        </div>
+        <div class="reading-grid">
+          <article class="reading-card">
+            <span class="reading-card__date">Ранок • 21 вересня</span>
+            <h3 class="reading-card__title">Пісня впевненості</h3>
+            <p class="reading-card__excerpt">
+              «Привіт, моє серце, іди й упокійся у Господі. Його милість нова щоранку
+              і триватиме довіку. Знайди спокій у правді, що Він — твоя твердиня».
+            </p>
+            <footer class="reading-card__footer">
+              <span>Чарльз Г. Сперджен</span>
+              <span>08:30</span>
+            </footer>
+          </article>
+
+          <article class="reading-card">
+            <span class="reading-card__date">Вечір • 21 вересня</span>
+            <h3 class="reading-card__title">Світло в присмерках</h3>
+            <p class="reading-card__excerpt">
+              «Коли сонце сідає, не опускай рук. Його світильник ще горить і показує
+              шлях тим, хто шукає істину серед тіней».
+            </p>
+            <footer class="reading-card__footer">
+              <span>Чарльз Г. Сперджен</span>
+              <span>20:45</span>
+            </footer>
+          </article>
+
+          <article class="reading-card">
+            <span class="reading-card__date">Авторські нотатки</span>
+            <h3 class="reading-card__title">Віра, що діє</h3>
+            <p class="reading-card__excerpt">
+              «Наша відданість проявляється у найпростіших вчинках. Любов до Христа —
+              це світильник, який освітлює кожен крок повсякдення».
+            </p>
+            <footer class="reading-card__footer">
+              <span>Джон Ч. Райл</span>
+              <span>Читати 6 хвилин</span>
+            </footer>
+          </article>
+        </div>
+
+        <div class="timeline" id="authors" aria-labelledby="timeline-title">
+          <h3 class="section__title" id="timeline-title">Мандрівка віри</h3>
+          <div class="timeline__event">
+            <div class="timeline__date">1834 — 1892</div>
+            <h4 class="timeline__title">Служіння Чарльза Сперджена</h4>
+            <p class="timeline__description">
+              Проповідник «Принца проповідників» залишив спадок, що і сьогодні торкає
+              серця. У додатку ви знайдете тематичний пошук, аудіочитання та добірки
+              за настроями.
+            </p>
+          </div>
+          <div class="timeline__event">
+            <div class="timeline__date">1816 — 1900</div>
+            <h4 class="timeline__title">Наслідування Джона Райла</h4>
+            <p class="timeline__description">
+              Єпископ Ліверпуля та духовний наставник для поколінь. Ми зібрали його
+              катехізисні уроки, короткі тлумачення та молитви для домашніх груп.
+            </p>
+          </div>
+        </div>
+
+        <div class="newsletter" id="subscribe" aria-labelledby="subscribe-title">
+          <div>
+            <h3 id="subscribe-title">Підписка на розсилку</h3>
+            <p>
+              Отримуйте добірку щоденних читань, тематичних планів та анонс подій
+              прямо на електронну пошту. Без спаму — лише натхнення та підтримка.
+            </p>
+          </div>
+          <form class="newsletter__form">
+            <label class="sr-only" for="email-input">Електронна адреса</label>
+            <input
+              type="email"
+              id="email-input"
+              name="email"
+              placeholder="name@example.com"
+              required
+            />
+            <button type="submit" class="btn btn--primary">Підписатись</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer__grid">
+        <div>
+          <div class="footer__title">Daily Readings</div>
+          <p>
+            Мобільний та веб-додаток для щоденних роздумів, біблійних читань та
+            фіксації духовного поступу.
+          </p>
+        </div>
+        <div>
+          <div class="footer__title">Ресурси</div>
+          <div class="footer__links">
+            <a href="#">Бібліотека читань</a>
+            <a href="#">Плани читання</a>
+            <a href="#">Подкаст</a>
+            <a href="#">Часті запитання</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__title">Спільнота</div>
+          <div class="footer__links">
+            <a href="#">Групи підтримки</a>
+            <a href="#">Молитовні зустрічі</a>
+            <a href="#">Блог команди</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__title">Зв'язок</div>
+          <div class="footer__links">
+            <a href="mailto:hello@dailyreadings.app">hello@dailyreadings.app</a>
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">YouTube</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2024 Daily Readings. Усі права захищено.</span>
+        <span>Політика конфіденційності • Умови користування</span>
+      </div>
+    </footer>
+  </body>
+</html>
